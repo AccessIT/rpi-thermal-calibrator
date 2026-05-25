@@ -1,0 +1,23 @@
+[package]
+name = "RPi_thermal_calibrator"
+version = "0.4.42"
+edition = "2024"
+authors = ["Charlie <accessit@gmail.com>"]  # Optional, but classy
+description = "ADS1115 multi-NTC + BMP180 calibrator with live Vcc monitoring and CSV logging"
+license = "MIT"  # Or whatever ya fancy
+
+[dependencies]
+ads1x1x = "0.3.0"
+bmp180-embedded-hal = "0.1.0"
+linux-embedded-hal = "0.4.1"
+nb = "1.1.0"
+chrono = { version = "0.4.42", features = ["clock"] }  # For Local::now() timestamps
+csv = "1.4.0"  # CSV logging
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Nothing extra needed — linux-embedded-hal pulls i2c-dev
+
+[profile.release]
+opt-level = "z"     # Small binary for Pi
+lto = true          # Link-time optimisation
+strip = true        # Strip symbols for even smaller
